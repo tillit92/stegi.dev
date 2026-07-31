@@ -5,7 +5,7 @@ export const experiences = [
     company: "Coop Genossenschaft",
     date: "Aug 2026 - Aug 2027",
     desc: "I will spend a year as a Full Stack Developer on the J2EE Ergo Team, working on Coop's large and complex Time Management System.",
-    skills: ["Java", "Spring Framework", "Typescript", "Angular", "Node JS"],
+    skills: ["Angular", "Typescript", "Spring Framework", "Java"],
   },
   {
     img: "/experiences/ict-berufsbildung.png",
@@ -28,7 +28,7 @@ export const experiences = [
     role: "eCom Developer (Apprentice)",
     company: "Coop Genossenschaft",
     date: "Aug 2025 - Feb 2026",
-    desc: "As a member of the eCom Team at Coop, I develop backend applications while expanding my expertise in Java and Hybris!",
+    desc: "As a member of the eCom Team at Coop, I got my own contributions to backend applications like coop.ch Online Shop and expanding my expertise in Java and Hybris!",
     skills: ["SAP Hybris", "Java"],
   },
   {
@@ -44,7 +44,7 @@ export const experiences = [
     role: "Bootcamp (Apprentice)",
     company: "Coop Genossenschaft",
     date: "Aug 2024 - Aug 2025",
-    desc: "Starting off with a one year Bootcamp,I spent a year learning and gaining new experiences of IT ... Chatify",
+    desc: "Starting off with a one year Bootcamp, I spent a year learning and gaining new experiences of the IT Basics and made own Projects like Chatify",
     skills: ["Java", "Spring Framework", "Typescript", "HTML & CSS", "Node JS"],
   },
 ];

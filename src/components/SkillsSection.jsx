@@ -8,51 +8,51 @@ import sassIcon from "@/assets/icons/saas.png";
 import jsIcon from "@/assets/icons/javascript.png";
 import tsIcon from "@/assets/icons/typescript.png";
 import reactIcon from "@/assets/icons/react.png";
-import nextjsIcon from "@/assets/icons/nextjs.png";
+import angularIcon from "@/assets/icons/angular.png";
 import nodejsIcon from "@/assets/icons/nodejs.png";
 import expressIcon from "@/assets/icons/express.png";
 import mongodbIcon from "@/assets/icons/mongodb.png";
 import postgresqlIcon from "@/assets/icons/postgresql.png";
-import graphqlIcon from "@/assets/icons/graphql.png";
 import javaIcon from "@/assets/icons/java.png";
-import pythonIcon from "@/assets/icons/python.png";
 import gitIcon from "@/assets/icons/git.png";
 import githubIcon from "@/assets/icons/github.png";
 import dockerIcon from "@/assets/icons/docker.png";
-import firebaseIcon from "@/assets/icons/firebase.png";
 import vscodeIcon from "@/assets/icons/vscode.png";
-import clearkIcon from "@/assets/icons/cleark.png";
 import SQLIcon from "@/assets/icons/sql.png";
 import MySQLIcon from "@/assets/icons/mysql.png";
+import kubernetes from "@/assets/icons/kubernetes.png";
+import pi from "@/assets/icons/pi.png";
+import tailwind from "@/assets/icons/tailwind.png";
+import go from "@/assets/icons/go.png";
 
 const skills = [
   // Frontend
-  { name: "HTML5", icon: "html" },
-  { name: "CSS3", icon: "css" },
+  { name: "HTML", icon: "html" },
+  { name: "CSS", icon: "css" },
   { name: "SASS", icon: "sass" },
   { name: "JavaScript", icon: "javascript" },
   { name: "TypeScript", icon: "typescript" },
   { name: "React", icon: "react" },
-  { name: "Next.js", icon: "nextjs" },
+  { name: "Angular", icon: "angular" },
+  { name: "Tailwind CSS", icon: "tailwind" },
 
   // Backend
   { name: "Node.js", icon: "nodejs" },
   { name: "Express", icon: "express" },
   { name: "MongoDB", icon: "mongodb" },
   { name: "PostgreSQL", icon: "postgresql" },
-  { name: "GraphQL", icon: "graphql" },
   { name: "Java", icon: "java" },
-  { name: "Python", icon: "python" },
+  { name: "Go", icon: "go" },
 
   // Tools
   { name: "Git", icon: "git" },
   { name: "GitHub", icon: "github" },
   { name: "Docker", icon: "docker" },
-  { name: "Firebase", icon: "firebase" },
   { name: "VS Code", icon: "vscode" },
-  { name: "Cleark", icon: "cleark" },
   { name: "SQL", icon: "sql" },
   { name: "MySQL", icon: "mysql" },
+  { name: "Kubernetes", icon: "kubernetes" },
+  { name: "Pi", icon: "pi" },
 ];
 
 const iconImages = {
@@ -62,22 +62,22 @@ const iconImages = {
   javascript: jsIcon,
   typescript: tsIcon,
   react: reactIcon,
-  nextjs: nextjsIcon,
+  angular: angularIcon,
   nodejs: nodejsIcon,
   express: expressIcon,
   mongodb: mongodbIcon,
   postgresql: postgresqlIcon,
-  graphql: graphqlIcon,
   java: javaIcon,
-  python: pythonIcon,
   git: gitIcon,
   github: githubIcon,
   docker: dockerIcon,
-  firebase: firebaseIcon,
   vscode: vscodeIcon,
-  cleark: clearkIcon,
   sql: SQLIcon,
   mysql: MySQLIcon,
+  kubernetes: kubernetes,
+  pi: pi,
+  tailwind: tailwind,
+  go: go,
 };
 
 const InfiniteScrollSkills = ({ skills }) => {
@@ -131,7 +131,7 @@ export const SkillsSection = () => {
             My Skills
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            Technologies I've mastered and my proficiency levels
+            Technologies I work with and continue to improve
           </p>
         </motion.div>
         <InfiniteScrollSkills skills={skills} />
