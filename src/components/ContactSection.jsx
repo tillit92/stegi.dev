@@ -1,17 +1,7 @@
-import {
-  Mail,
-  MapPin,
-  Phone,
-  Send,
-  Github,
-  Loader2
-} from "lucide-react";
+import { Send } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useToast } from "@/hooks/use-toast";
 
 export const ContactSection = () => {
-  const { toast } = useToast();
-
   return (
     <section id="contact" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 relative bg-background">
       <div className="container mx-auto max-w-6xl">
@@ -35,7 +25,7 @@ export const ContactSection = () => {
               Send Me a Message
             </h3>
 
-            <form name="contact" method="POST" data-netlify="true" className="space-y-4 sm:space-y-6">
+            <form name="contact" method="POST" data-netlify="true" netlify className="space-y-4 sm:space-y-6">
               <input type="hidden" name="form-name" value="contact" />
               <div className="space-y-1">
                 <input
