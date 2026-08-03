@@ -29,14 +29,14 @@ export const HeroSection = () => {
 
             <motion.h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight" variants={{ hidden: { y: 30, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.8 } } }}>
               <span className="block text-foreground">I'm Til</span>
-              <motion.span className="block bg-gradient-to-r from-primary via-purple-600 to-pink-600 bg-clip-text text-transparent mt-2" animate={{
+              <motion.span className="block bg-primary bg-clip-text text-transparent mt-2" animate={{
                 backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
               }}
                 transition={{
                   duration: 3,
                   repeat: Infinity,
                   ease: "linear",
-                }} style={{ backgroundSize: '200% 100%' }}>
+                }}>
                 IT Apprentice
               </motion.span>
             </motion.h1>
@@ -48,7 +48,7 @@ and Spring Boot while building projects that challenge me to grow every day.
             </motion.p>
 
             <motion.div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start" variants={{ hidden: { y: 30, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.8 } } }}>
-              <motion.a href="#projects" className="group relative overflow-hidden px-10 py-4 rounded-xl font-semibold bg-gradient-to-r from-primary to-purple-600 text-primary-foreground shadow-lg hover:shadow-xl text-sm flex items-center justify-center gap-3" whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }}>
+              <motion.a href="#projects" className="group relative overflow-hidden px-10 py-4 rounded-xl font-semibold bg-primary text-primary-foreground shadow-lg hover:shadow-xl text-sm flex items-center justify-center gap-3" whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.95 }}>
                 <span>View Projects</span>
               </motion.a>
 
@@ -76,7 +76,7 @@ and Spring Boot while building projects that challenge me to grow every day.
                   <img
                     src="/til-prof1.png"
                     alt="Til"
-                    className="w-80 h-80 lg:w-96 lg:h-96 rounded-full object-cover border-4 border-primary shadow-2xl"
+                    className="w-80 h-80 lg:w-96 lg:h-96 rounded-full object-cover border-2 border-primary shadow-2xl"
                   />
                 </Tilt>
               </motion.div>
@@ -84,16 +84,6 @@ and Spring Boot while building projects that challenge me to grow every day.
           </motion.div>
         </motion.div>
       </div>
-
-      <motion.div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center" initial={{ opacity: 0, y: 20 }} animate={{ opacity: [0, 1, 1, 0], y: [0, 6, 0, -6] }} transition={{ duration: 3, repeat: Infinity, repeatDelay: 0.5 }}>
-        <motion.div className="text-xs text-primary mb-3 flex items-center gap-2 px-4 py-2 rounded-full bg-background/80 backdrop-blur-sm border border-border shadow-lg" whileHover={{ scale: 1.05 }}>
-          <MousePointerClick className="h-3 w-3" />
-          <span>Explore Technical Portfolio</span>
-        </motion.div>
-        <motion.div animate={{ y: [0, 4, 0] }} transition={{ duration: 2, repeat: Infinity }} className="w-5 h-8 border-2 border-primary/30 rounded-full flex justify-center">
-          <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 2, repeat: Infinity }} className="w-1 h-2 bg-primary rounded-full mt-2" />
-        </motion.div>
-      </motion.div>
     </section>
   );
 };

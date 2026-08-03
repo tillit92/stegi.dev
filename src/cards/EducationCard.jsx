@@ -49,10 +49,12 @@ const EducationCard = ({ education }) => {
           </div>
 
           {/* Grade */}
-          <div className="rounded-xl border border-border bg-background/50 p-3">
-            <span className="font-semibold">Grade:</span>{" "}
-            {education.grade}
-          </div>
+          {education.grade && (
+            <div className="rounded-xl border border-border bg-background/50 p-3">
+              <span className="font-semibold">Current Grade:</span>{" "}
+              {education.grade}
+            </div>
+          )}
 
           {/* Beschreibung */}
           <p className="leading-relaxed text-muted-foreground">

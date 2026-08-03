@@ -5,17 +5,16 @@ import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion"
 const projects = [
   {
     id: 1,
-    title: "Project Alpha",
+    title: "Chatify",
     category: "Web Development",
     description:
-      "A modern full-stack web application placeholder project with scalable architecture and clean UI.",
-    image: "https://placehold.co/800x500/111827/FFFFFF?text=Project+Alpha",
+      "A real-time chat application with automatic DeepL translation and a clean UI.",
+    image: "/projects/project-2.png",
     video: "",
-    tags: ["React", "Node.js", "MongoDB"],
+    tags: ["React", "Spring Boot", "MySQL", "DeepL API"],
     demoUrl: "#",
     githubUrl: "#",
     featured: true,
-    accentColor: "from-blue-500 to-cyan-600",
     status: "Live",
     highlights: [
       "Responsive design",
@@ -35,7 +34,6 @@ const projects = [
     demoUrl: "#",
     githubUrl: "#",
     featured: true,
-    accentColor: "from-purple-500 to-indigo-600",
     status: "Development",
     highlights: [
       "AI features",
@@ -55,7 +53,6 @@ const projects = [
     demoUrl: "#",
     githubUrl: "#",
     featured: false,
-    accentColor: "from-emerald-500 to-teal-600",
     status: "Coming Soon",
     highlights: [
       "Mobile experience",
