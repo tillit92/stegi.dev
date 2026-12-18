@@ -1,77 +1,118 @@
-import { Send } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ArrowRight, Github, Linkedin } from "lucide-react";
+import { Reveal } from "./Reveal";
+
+const inputClass =
+  "w-full rounded-xl border border-muted-foreground/70 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground transition-[border-color,box-shadow] duration-150 outline-none focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15";
+
+const labelClass = "text-sm font-medium";
 
 export const ContactSection = () => {
   return (
-    <section id="contact" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 relative bg-background">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-12 sm:mb-16">
-          <span className="inline-block px-3 py-1 text-xs sm:text-sm font-medium rounded-full bg-primary/10 text-primary mb-3 sm:mb-4">
-            Let's Connect
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-600">
-            Get In Touch
+    <section id="contact" className="py-24 md:py-36">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:px-8">
+        <Reveal className="flex flex-col gap-6">
+          <h2 className="text-5xl leading-[1.02] font-semibold tracking-[-0.04em] md:text-7xl">
+            Get in <span className="text-primary">touch.</span>
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Have a project in mind or just want to say hi? My inbox is always open.
+          <p className="max-w-[42ch] leading-relaxed text-muted-foreground">
+            Have a project in mind or just want to say hi? My inbox is always
+            open.
           </p>
-        </div>
+          <ul className="flex flex-col gap-2 pt-2">
+            <li>
+              <a
+                href="https://linkedin.com/in/til-stegmueller"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-ring group inline-flex items-center gap-3 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Linkedin className="size-4" aria-hidden="true" />
+                linkedin.com/in/til-stegmueller
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/tillit92"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-ring group inline-flex items-center gap-3 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Github className="size-4" aria-hidden="true" />
+                github.com/tillit92
+              </a>
+            </li>
+          </ul>
+        </Reveal>
 
-        <div className="flex justify-center">
-          {/* Contact Form */}
-          <div className="w-full max-w-2xl p-6 sm:p-8 rounded-xl sm:rounded-2xl bg-card border border-border shadow-sm">
-            <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 flex items-center gap-2">
-              <span className="w-3 sm:w-4 h-3 sm:h-4 rounded-full bg-primary"></span>
-              Send Me a Message
-            </h3>
+        <Reveal delay={0.08}>
+          {/* Netlify form: field names must match public/contact.html */}
+          <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            className="flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 md:p-8"
+          >
+            <input type="hidden" name="form-name" value="contact" />
 
-            <form name="contact" method="POST" data-netlify="true" netlify className="space-y-4 sm:space-y-6">
-              <input type="hidden" name="form-name" value="contact" />
-              <div className="space-y-1">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="flex flex-col gap-2">
+                <label htmlFor="name" className={labelClass}>
+                  Name
+                </label>
                 <input
                   type="text"
                   id="name"
                   name="name"
+                  autoComplete="name"
                   required
-                  className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition-all text-sm sm:text-base"
-                  placeholder="Your Name"
+                  className={inputClass}
+                  placeholder="Jana Meier…"
                 />
               </div>
 
-              <div className="space-y-1">
+              <div className="flex flex-col gap-2">
+                <label htmlFor="email" className={labelClass}>
+                  Email
+                </label>
                 <input
                   type="email"
                   id="email"
                   name="email"
+                  autoComplete="email"
+                  spellCheck={false}
                   required
-                  className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition-all text-sm sm:text-base"
-                  placeholder="Your Email"
+                  className={inputClass}
+                  placeholder="jana@example.ch…"
                 />
               </div>
+            </div>
 
-              <div className="space-y-1">
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={4}
-                  className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition-all resize-none text-sm sm:text-base"
-                  placeholder="Your Message"
-                />
-              </div>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="message" className={labelClass}>
+                Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows={5}
+                className={`${inputClass} resize-y`}
+                placeholder="Tell me about your project…"
+              />
+            </div>
 
-              <button
-                type="submit"
-                className={cn(
-                  "w-full flex items-center justify-center gap-2 py-2 sm:py-3 px-4 sm:px-6 rounded-lg sm:rounded-xl bg-gradient-to-r from-primary to-purple-600 text-white font-medium hover:opacity-90 transition-all duration-300 shadow-lg shadow-primary/20 text-sm sm:text-base"
-                )}
-              >
-                Send
-                <Send size={16} className="sm:size-[18px]" />
-              </button>
-            </form>
-          </div>
-        </div>
+            <button
+              type="submit"
+              className="focus-ring group inline-flex h-11 items-center justify-center gap-2 self-start rounded-full bg-foreground px-6 text-sm font-medium text-background transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97]"
+            >
+              Send Message
+              <ArrowRight
+                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </button>
+          </form>
+        </Reveal>
       </div>
     </section>
   );

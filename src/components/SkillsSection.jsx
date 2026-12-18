@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { SectionHeading } from "./Reveal";
 
 // Import your images
 import htmlIcon from "@/assets/icons/html.png";
@@ -52,7 +51,7 @@ const skills = [
   { name: "SQL", icon: "sql" },
   { name: "MySQL", icon: "mysql" },
   { name: "Kubernetes", icon: "kubernetes" },
-  { name: "Pi", icon: "pi" },
+  { name: "Raspberry Pi", icon: "pi" },
 ];
 
 const iconImages = {
@@ -80,61 +79,48 @@ const iconImages = {
   go: go,
 };
 
-const InfiniteScrollSkills = ({ skills }) => {
-  const duplicatedSkills = [...skills, ...skills, ...skills];
-  
-  return (
-    <div className="overflow-hidden py-8">
-      <motion.div
-        className="flex gap-8 mb-8"
-        animate={{ x: ["0%", "-100%"] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-      >
-        {duplicatedSkills.map((skill, index) => (
-          <div key={`${skill.name}-${index}`} className="flex-shrink-0 flex flex-col items-center gap-2">
-            <div className="w-20 h-20 rounded-full bg-card border-2 border-primary/50 flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
-              <img src={iconImages[skill.icon]} alt={skill.name} className="w-10 h-10 object-contain" />
-            </div>
-            <span className="text-sm font-medium text-center">{skill.name}</span>
-          </div>
-        ))}
-      </motion.div>
-      
-      <motion.div
-        className="flex gap-8"
-        animate={{ x: ["-100%", "0%"] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-      >
-        {[...duplicatedSkills].reverse().map((skill, index) => (
-          <div key={`${skill.name}-reverse-${index}`} className="flex-shrink-0 flex flex-col items-center gap-2">
-            <div className="w-20 h-20 rounded-full bg-card border-2 border-primary/50 flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
-              <img src={iconImages[skill.icon]} alt={skill.name} className="w-10 h-10 object-contain" />
-            </div>
-            <span className="text-sm font-medium text-center">{skill.name}</span>
-          </div>
-        ))}
-      </motion.div>
-    </div>
-  );
-};
+const SkillChip = ({ skill }) => (
+  <li className="flex shrink-0 items-center gap-3 rounded-full border border-border bg-card py-2 pr-5 pl-2">
+    <span className="flex size-9 items-center justify-center rounded-full bg-muted">
+      <img
+        src={iconImages[skill.icon]}
+        alt=""
+        width={20}
+        height={20}
+        loading="lazy"
+        className="size-5 object-contain"
+      />
+    </span>
+    <span className="text-sm font-medium whitespace-nowrap" translate="no">
+      {skill.name}
+    </span>
+  </li>
+);
 
 export const SkillsSection = () => {
   return (
-    <section id="skills" className="py-28 px-4 bg-gradient-to-br from-background via-secondary/5 to-background">
-      <div className="container mx-auto max-w-6xl">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="text-center mb-20"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/80">
-            My Skills
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            Technologies I work with and continue to improve
-          </p>
-        </motion.div>
-        <InfiniteScrollSkills skills={skills} />
+    <section id="skills" className="py-24 md:py-36">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <SectionHeading
+          title="Skills"
+          description="The tools I work with every day."
+        />
+      </div>
+
+      {/* One track rendered twice for a seamless loop; collapses to a wrapped list under reduced motion */}
+      <div className="mx-auto max-w-6xl overflow-hidden px-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] md:px-8 motion-reduce:[mask-image:none]">
+        <div className="marquee-track flex w-max motion-reduce:w-full">
+          <ul className="flex gap-3 pr-3 motion-reduce:flex-wrap motion-reduce:pr-0" aria-label="Skills">
+            {skills.map((skill) => (
+              <SkillChip key={skill.name} skill={skill} />
+            ))}
+          </ul>
+          <ul className="flex gap-3 pr-3 motion-reduce:hidden" aria-hidden="true">
+            {skills.map((skill) => (
+              <SkillChip key={skill.name} skill={skill} />
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

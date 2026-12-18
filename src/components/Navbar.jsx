@@ -1,184 +1,196 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
+import { Sun, Moon, Github, Linkedin, Menu, X } from "lucide-react";
 import {
-  Home,
-  User,
-  Code,
-  Briefcase,
-  MessageSquare,
-  Mail,
-  BookOpen,
-  Sun,
-  Moon,
-  Github,
-  Linkedin,
-} from "lucide-react";
-import { motion } from "framer-motion";
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "framer-motion";
+import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { name: "Home", href: "#hero", icon: Home },
-  { name: "Skills", href: "#skills", icon: Code },
-  { name: "Experience", href: "#experience", icon: User },
-  { name: "Projects", href: "#projects", icon: Briefcase },
-  { name: "Education", href: "#education", icon: BookOpen },
-  { name: "Contact", href: "#contact", icon: Mail },
+  { name: "Skills", href: "#skills" },
+  { name: "Experience", href: "#experience" },
+  { name: "Projects", href: "#projects" },
+  { name: "Education", href: "#education" },
+  { name: "Contact", href: "#contact" },
 ];
 
+const socials = [
+  { name: "GitHub", href: "https://github.com/tillit92", icon: Github },
+  {
+    name: "LinkedIn",
+    href: "https://linkedin.com/in/til-stegmueller",
+    icon: Linkedin,
+  },
+];
+
+const iconButton =
+  "focus-ring inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground active:scale-[0.97]";
+
 const ThemeToggle = () => {
-  const [theme, setTheme] = useState("light");
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    if (stored === "dark") {
-      document.documentElement.classList.add("dark");
-      setTheme("dark");
-    }
-  }, []);
+  useEffect(() => setMounted(true), []);
 
-  const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
-    document.documentElement.classList.toggle("dark");
-    localStorage.setItem("theme", newTheme);
-    setTheme(newTheme);
-  };
+  const isDark = mounted && resolvedTheme === "dark";
 
   return (
     <button
-      onClick={toggleTheme}
-      className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800"
-      title="Toggle theme"
-      aria-label="Toggle theme"
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className={iconButton}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+      {isDark ? (
+        <Sun className="size-[18px]" aria-hidden="true" />
+      ) : (
+        <Moon className="size-[18px]" aria-hidden="true" />
+      )}
     </button>
   );
 };
 
-export const Navbar = () => {
-  const [activeSection, setActiveSection] = useState("#hero");
-  const [showNavbar, setShowNavbar] = useState(true);
-  const lastScrollYRef = useRef(0);
+const useActiveSection = () => {
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+    const sections = navItems
+      .map((item) => document.querySelector(item.href))
+      .filter(Boolean);
 
-      if (currentScrollY > lastScrollYRef.current && currentScrollY > 100) {
-        setShowNavbar(false);
-      } else {
-        setShowNavbar(true);
-      }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
 
-      lastScrollYRef.current = currentScrollY;
-
-      const sections = navItems.map((item) => item.href);
-      const scrollPosition = currentScrollY + 100;
-
-      for (const section of sections) {
-        const element = document.querySelector(section);
-        if (element) {
-          const offsetTop = element.offsetTop;
-          const offsetHeight = element.offsetHeight;
-
-          if (
-            scrollPosition >= offsetTop &&
-            scrollPosition < offsetTop + offsetHeight
-          ) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
+  return active;
+};
+
+export const Navbar = () => {
+  const active = useActiveSection();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+
+  // Only flips state when crossing the threshold, not on every frame
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const next = y > 8;
+    if (next !== scrolled) setScrolled(next);
+  });
+
   return (
-    <>
-      {/* Top Right Buttons */}
-      <motion.div
-        className="fixed top-4 right-4 z-50 flex gap-2"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-300",
+        scrolled || menuOpen
+          ? "border-border/60 bg-background/70 backdrop-blur-xl"
+          : "border-transparent bg-transparent"
+      )}
+    >
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8"
       >
-        {/* GitHub Button */}
-        <motion.a
-          href="https://github.com/tillit92" 
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            "p-2 rounded-full bg-white/80 dark:bg-black/80 backdrop-blur-md",
-            "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700/50",
-            "border border-gray-200 dark:border-gray-700 shadow-sm",
-            "flex items-center justify-center"
-          )}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          title="GitHub Profile"
-          aria-label="GitHub Profile"
+        <a
+          href="#hero"
+          className="focus-ring rounded-md text-[15px] font-semibold tracking-tight"
+          translate="no"
         >
-          <Github className="w-5 h-5" />
-        </motion.a>
+          Til Stegmüller
+        </a>
 
-        {/* LinkedIn Button */}
-        <motion.a
-          href="https://linkedin.com/in/til-stegmueller" 
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            "p-2 rounded-full bg-white/80 dark:bg-black/80 backdrop-blur-md",
-            "text-blue-600 hover:bg-blue-100 dark:hover:bg-blue-900/50",
-            "border border-gray-200 dark:border-gray-700 shadow-sm",
-            "flex items-center justify-center"
-          )}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          title="LinkedIn Profile"
-          aria-label="LinkedIn Profile"
-        >
-          <Linkedin className="w-5 h-5" />
-        </motion.a>
-      </motion.div>
-
-      {/* Bottom Navbar */}
-      <motion.div
-        className={cn(
-          "fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50",
-          "transition-transform duration-300 ease-in-out",
-          showNavbar ? "translate-y-0" : "translate-y-full"
-        )}
-        style={{ willChange: "transform" }}
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.3 }}
-      >
-        <div className="flex items-center justify-center bg-white/80 dark:bg-black/80 backdrop-blur-md rounded-full shadow-lg p-2 border border-gray-200 dark:border-gray-700">
-          <div className="flex space-x-2 items-center">
-            {navItems.map((item) => (
+        <ul className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) => (
+            <li key={item.href}>
               <a
-                key={item.name}
                 href={item.href}
+                aria-current={active === item.href ? "true" : undefined}
                 className={cn(
-                  "p-2 rounded-full transition-colors flex flex-col items-center",
-                  activeSection === item.href
-                    ? "bg-primary text-white"
-                    : "text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary"
+                  "focus-ring rounded-full px-3 py-1.5 text-sm transition-colors duration-150",
+                  active === item.href
+                    ? "text-foreground bg-muted"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
-                aria-label={item.name}
               >
-                <item.icon className="w-10 h-5" />
-                <span className="text-xs mt-1 hidden md:block">{item.name}</span>
+                {item.name}
               </a>
-            ))}
-            <div className="flex items-center px-2">
-              <ThemeToggle />
-            </div>
-          </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-0.5">
+          {socials.map(({ name, href, icon: Icon }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={iconButton}
+              aria-label={`${name} profile`}
+            >
+              <Icon className="size-[18px]" aria-hidden="true" />
+            </a>
+          ))}
+          <ThemeToggle />
+          <button
+            type="button"
+            className={cn(iconButton, "md:hidden")}
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+          >
+            {menuOpen ? (
+              <X className="size-[18px]" aria-hidden="true" />
+            ) : (
+              <Menu className="size-[18px]" aria-hidden="true" />
+            )}
+          </button>
         </div>
-      </motion.div>
-    </>
+      </nav>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.ul
+            id="mobile-menu"
+            className="border-t border-border/60 px-5 py-3 md:hidden"
+            initial={reduce ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={cn(
+                    "focus-ring block rounded-xl px-3 py-3 text-base transition-colors",
+                    active === item.href
+                      ? "text-foreground bg-muted"
+                      : "text-muted-foreground"
+                  )}
+                >
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };

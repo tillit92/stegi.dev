@@ -1,32 +1,30 @@
 import { VerticalTimeline } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
+import { useReducedMotion } from "framer-motion";
 import { experiences } from "../data/experiences.js";
 import ExperienceCard from "../cards/ExperienceCard";
+import { SectionHeading } from "./Reveal";
 
 export const ExperienceSection = () => {
-    return (
-        <section
-            id="experience"
-            className="relative z-10 mt-24 flex flex-col items-center px-4"
-        >
-            <div className="flex w-full max-w-7xl flex-col items-center gap-3">
-                <h2 className="mt-5 text-center text-4xl font-bold text-foreground md:text-5xl">
-                    Experience
-                </h2>
+  const reduce = useReducedMotion();
 
-                <p className="mb-10 text-center text-lg font-medium text-muted-foreground">
-                    Here is an overview of my professional experience.
-                </p>
+  return (
+    <section id="experience" className="py-24 md:py-36">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <SectionHeading
+          title="Experience"
+          description="Where I have been building."
+        />
 
-                <VerticalTimeline>
-                    {experiences.map((experience, index) => (
-                        <ExperienceCard
-                            key={`experience-${index}`}
-                            experience={experience}
-                        />
-                    ))}
-                </VerticalTimeline>
-            </div>
-        </section>
-    );
+        <VerticalTimeline lineColor="var(--border)" animate={!reduce}>
+          {experiences.map((experience) => (
+            <ExperienceCard
+              key={`${experience.role}-${experience.date}`}
+              experience={experience}
+            />
+          ))}
+        </VerticalTimeline>
+      </div>
+    </section>
+  );
 };

@@ -12,8 +12,8 @@ export const education = [
     school: "Berufsschule",
     location: "BBZBL Pratteln, Switzerland",
     date: "Aug 2024 - Jul 2028",
-    desc: "Currently I'm completing an apprenticeship as an IT specialist in application development (EFZ) , where I am gaining hands-on experience in software development and deepening my technical skills.",
-    grade: "~ 5.5 (Swiss grading scale: 1–6, best: 6)",
+    desc: "Currently I'm completing an apprenticeship as an IT specialist in application development (EFZ), where I am gaining hands-on experience in software development and deepening my technical skills.",
+    grade: "~ 5.5 (Swiss scale 1-6, 6 is best)",
   },
   {
     img: "/education/basel-stadt.png",
