@@ -45,11 +45,10 @@ export const ContactSection = () => {
         </Reveal>
 
         <Reveal delay={0.08}>
-          {/* Netlify form: field names must match public/contact.html */}
+          {/* Netlify form, registered by public/contact.html: field names must match */}
           <form
             name="contact"
             method="POST"
-            data-netlify="true"
             className="flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 md:p-8"
           >
             <input type="hidden" name="form-name" value="contact" />

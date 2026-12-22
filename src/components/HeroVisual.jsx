@@ -53,6 +53,8 @@ export const HeroVisual = () => {
 };
 
 const GLOW_SIZE = 620;
+// Resting spot behind the portrait, as a share of the hero size
+const GLOW_REST = { x: 0.68, y: 0.36 };
 
 // Blue light that trails the cursor across the hero. Rests behind the portrait
 // when the pointer leaves, on touch devices, and under reduced motion.
@@ -67,30 +69,24 @@ export const CursorGlow = () => {
 
   useEffect(() => {
     const section = ref.current?.parentElement;
-    if (!section) return;
-
-    const rest = () => {
-      const rect = section.getBoundingClientRect();
-      x.set(rect.width * 0.68);
-      y.set(rect.height * 0.36);
-    };
-    rest();
-    window.addEventListener("resize", rest);
-
-    if (reduce || !window.matchMedia("(pointer: fine)").matches) {
-      return () => window.removeEventListener("resize", rest);
+    if (!section || reduce || !window.matchMedia("(pointer: fine)").matches) {
+      return;
     }
 
+    // x/y are offsets from the resting spot set in CSS
     const follow = (event) => {
       const rect = section.getBoundingClientRect();
-      x.set(event.clientX - rect.left);
-      y.set(event.clientY - rect.top);
+      x.set(event.clientX - rect.left - rect.width * GLOW_REST.x);
+      y.set(event.clientY - rect.top - rect.height * GLOW_REST.y);
+    };
+    const rest = () => {
+      x.set(0);
+      y.set(0);
     };
 
     section.addEventListener("pointermove", follow);
     section.addEventListener("pointerleave", rest);
     return () => {
-      window.removeEventListener("resize", rest);
       section.removeEventListener("pointermove", follow);
       section.removeEventListener("pointerleave", rest);
     };
@@ -103,12 +99,14 @@ export const CursorGlow = () => {
       style={{
         x: springX,
         y: springY,
+        left: `${GLOW_REST.x * 100}%`,
+        top: `${GLOW_REST.y * 100}%`,
         width: GLOW_SIZE,
         height: GLOW_SIZE,
         marginLeft: -GLOW_SIZE / 2,
         marginTop: -GLOW_SIZE / 2,
       }}
-      className="pointer-events-none absolute top-0 left-0 -z-20 hidden bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--primary)_38%,transparent),transparent)] opacity-60 lg:block dark:opacity-100"
+      className="pointer-events-none absolute -z-20 hidden bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--primary)_38%,transparent),transparent)] opacity-60 lg:block dark:opacity-100"
     />
   );
 };

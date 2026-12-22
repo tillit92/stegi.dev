@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, Github, Lock } from "lucide-react";
 import { projects } from "../data/projects.js";
 import { Reveal, SectionHeading } from "./Reveal";
@@ -151,25 +151,27 @@ const ProjectDetails = ({ project }) => (
   </>
 );
 
+const DESKTOP = "(min-width: 1024px)";
+
+const subscribeDesktop = (onChange) => {
+  const query = window.matchMedia(DESKTOP);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+
 // One DOM for all sizes: below lg the details open under the name (accordion),
 // from lg they are stacked in the right column and cross-fade.
 export const ProjectsSection = () => {
   // null = everything closed (possible below lg only); lg then shows the first one
   const [activeId, setActiveId] = useState(projects[0].id);
-  const [isDesktop, setIsDesktop] = useState(
-    () => window.matchMedia("(min-width: 1024px)").matches
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    () => window.matchMedia(DESKTOP).matches,
+    () => true // prerendered HTML
   );
   const hoverTimer = useRef();
 
-  useEffect(() => {
-    const query = window.matchMedia("(min-width: 1024px)");
-    const update = () => setIsDesktop(query.matches);
-    query.addEventListener("change", update);
-    return () => {
-      query.removeEventListener("change", update);
-      clearTimeout(hoverTimer.current);
-    };
-  }, []);
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
 
   const shownId = isDesktop ? (activeId ?? projects[0].id) : activeId;
 

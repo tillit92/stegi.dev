@@ -5,12 +5,8 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Client-side routing: unknown paths load the app, which shows the 404 page.
-# Existing files (contact.html, images) are always served first.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No SPA redirect: the build writes a 404.html, which Netlify serves with a
+# real 404 status for unknown paths. Add a redirect here for new client routes.
 
 # Vite puts a content hash in these file names, so they can be cached forever
 [[headers]]

@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export const NotFound = () => {
+  const { pathname } = useLocation();
+
   useEffect(() => {
     const originalTitle = document.title;
     document.title = "404 - Page Not Found | Til Stegmüller";
@@ -20,7 +22,7 @@ export const NotFound = () => {
       <p className="max-w-[48ch] leading-relaxed text-muted-foreground">
         The page{" "}
         <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm break-all text-foreground">
-          {window.location.pathname}
+          {pathname}
         </code>{" "}
         doesn&apos;t exist. It may have moved, or the link is wrong.
       </p>
