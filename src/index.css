@@ -194,30 +194,3 @@ body::after {
 .dark body::after {
   opacity: 0.06;
 }
-
-/* Cursor-following highlight for project cards (position set from JS as --x/--y) */
-@utility spotlight {
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 300ms ease;
-    background: radial-gradient(
-      420px circle at var(--x, 50%) var(--y, 50%),
-      color-mix(in srgb, var(--primary) 14%, transparent),
-      transparent 60%
-    );
-  }
-
-  &:hover::before {
-    opacity: 1;
-  }
-
-  & > * {
-    position: relative;
-    z-index: 1;
-  }
-}

@@ -1,15 +1,14 @@
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Github, Lock } from "lucide-react";
 import { projects } from "../data/projects.js";
 import { Reveal, SectionHeading } from "./Reveal";
 import { cn } from "@/lib/utils";
 
-const statusLabel = {
-  Live: "Live",
-  Development: "In development",
-  "Coming Soon": "Coming soon",
-};
-
 const GITHUB_PROFILE = "https://github.com/tillit92";
+
+// Short pause before hover switches the preview, so crossing other rows
+// on the way to the links does not change the project
+const HOVER_DELAY = 110;
 
 const ProjectLinks = ({ project }) => {
   if (!project.demoUrl && !project.githubUrl && !project.repoPrivate) return null;
@@ -23,7 +22,7 @@ const ProjectLinks = ({ project }) => {
           rel="noopener noreferrer"
           className="focus-ring inline-flex h-9 items-center gap-1.5 rounded-full bg-foreground px-4 text-sm font-medium text-background transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97]"
         >
-          Live Demo
+          {project.demoLabel ?? "Live demo"}
           <ArrowUpRight className="size-4" aria-hidden="true" />
         </a>
       )}
@@ -39,7 +38,7 @@ const ProjectLinks = ({ project }) => {
         </a>
       )}
       {!project.githubUrl && project.repoPrivate && (
-        <span className="inline-flex h-9 items-center gap-1.5 px-1 text-sm text-muted-foreground">
+        <span className="inline-flex h-9 items-center gap-1.5 text-sm text-muted-foreground">
           <Lock className="size-3.5" aria-hidden="true" />
           Private repository
         </span>
@@ -48,93 +47,142 @@ const ProjectLinks = ({ project }) => {
   );
 };
 
-// Feeds the pointer position to CSS so the spotlight follows the cursor without re-rendering
-const trackPointer = (event) => {
-  const rect = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty("--x", `${event.clientX - rect.left}px`);
-  event.currentTarget.style.setProperty("--y", `${event.clientY - rect.top}px`);
-};
-
-const ProjectCard = ({ project, wide }) => (
-  <article
-    onPointerMove={trackPointer}
-    className={cn(
-      "spotlight group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-colors duration-200 hover:border-foreground/20",
-      wide && "md:grid md:grid-cols-[1.35fr_1fr]"
-    )}
-  >
-    <div
-      className={cn(
-        "relative m-2 aspect-[16/9] overflow-hidden rounded-2xl bg-muted",
-        wide && "md:aspect-auto md:min-h-[360px]"
-      )}
-    >
-      <img
-        src={project.image}
-        alt={`Screenshot of ${project.title}`}
-        width={project.imageSize.width}
-        height={project.imageSize.height}
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-      />
-    </div>
-
-    <div className={cn("flex flex-1 flex-col gap-4 p-6", wide && "md:p-8")}>
-      <div className="flex items-baseline justify-between gap-4">
-        <h3
+// Same stage for every project: websites in a plain window,
+// apps as two phones next to their logo
+const ProjectMedia = ({ project }) => (
+  <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl border border-border bg-muted">
+    {project.phones ? (
+      <div className="flex size-full items-center justify-between gap-[4%] pr-[8%] pl-[3%]">
+        <div
           className={cn(
-            "font-semibold tracking-tight",
-            wide ? "text-2xl" : "text-xl"
+            "relative h-[94%] shrink-0",
+            project.phones.length > 1 ? "w-[54%]" : "w-[38%]"
           )}
-          translate="no"
         >
-          {project.title}
-        </h3>
-        <span className="shrink-0 text-xs text-muted-foreground">
-          {statusLabel[project.status] ?? project.status}
-        </span>
-      </div>
-
-      <p className="leading-relaxed text-muted-foreground">
-        {project.description}
-      </p>
-
-      {wide && project.highlights?.length > 0 && (
-        <ul className="flex flex-col gap-1.5 text-sm text-muted-foreground">
-          {project.highlights.map((highlight) => (
-            <li key={highlight} className="flex gap-2">
-              <span className="text-primary" aria-hidden="true">
-                +
-              </span>
-              {highlight}
-            </li>
+          {project.phones.map((src, index) => (
+            <img
+              key={src}
+              src={src}
+              alt={`${project.title} app, screen ${index + 1}`}
+              width={560}
+              height={1108}
+              loading="lazy"
+              decoding="async"
+              className={cn(
+                "absolute h-full w-auto max-w-none",
+                index === 0 ? "top-0 left-0 z-10" : "top-[7%] right-0 h-[86%]"
+              )}
+            />
           ))}
-        </ul>
-      )}
-
-      {/* Tags and links share one footer so sibling cards line up at the bottom */}
-      <div className="mt-auto flex flex-col gap-4 pt-2">
-        <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
-          {project.tags.map((tag) => (
-            <li
-              key={tag}
-              className="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground"
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col items-center gap-3 md:gap-5" aria-hidden="true">
+          <img
+            src={project.logo}
+            alt=""
+                        loading="lazy"
+            decoding="async"
+            className={cn(
+              "h-auto",
+              project.logoIsIcon ? "w-[72%] max-w-44 rounded-[22%]" : "w-[52%] max-w-32"
+            )}
+          />
+          {project.wordmark && (
+            <span
+              className="text-3xl leading-none font-extrabold tracking-[-0.055em] whitespace-nowrap sm:text-5xl"
               translate="no"
             >
-              {tag}
-            </li>
-          ))}
-        </ul>
-
-        <ProjectLinks project={project} />
+              {project.wordmark}
+            </span>
+          )}
+          {project.wordmarkImage && (
+            <img
+              src={project.wordmarkImage}
+              alt=""
+              width={476}
+              height={152}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-[78%] max-w-48"
+            />
+          )}
+        </div>
       </div>
-    </div>
-  </article>
+    ) : (
+      <div className="w-[88%] overflow-hidden rounded-xl border border-border bg-card">
+        <div className="flex h-5 items-center gap-1.5 px-3 md:h-6" aria-hidden="true">
+          <span className="size-1.5 rounded-full bg-foreground/20" />
+          <span className="size-1.5 rounded-full bg-foreground/20" />
+          <span className="size-1.5 rounded-full bg-foreground/20" />
+        </div>
+        <img
+          src={project.screen}
+          alt={`Screenshot of ${project.title}`}
+          width={1600}
+          height={1000}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[16/10] h-auto w-full object-cover object-top"
+        />
+      </div>
+    )}
+  </div>
 );
 
+const ProjectDetails = ({ project }) => (
+  <>
+    <ProjectMedia project={project} />
+    <p className="mt-6 max-w-[58ch] leading-relaxed text-muted-foreground">
+      {project.description}
+    </p>
+    <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tech stack">
+      {project.tags.map((tag) => (
+        <li
+          key={tag}
+          className="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground"
+          translate="no"
+        >
+          {tag}
+        </li>
+      ))}
+    </ul>
+    <div className="mt-5">
+      <ProjectLinks project={project} />
+    </div>
+  </>
+);
+
+// One DOM for all sizes: below lg the details open under the name (accordion),
+// from lg they are stacked in the right column and cross-fade.
 export const ProjectsSection = () => {
-  const rest = projects.length - 1;
+  // null = everything closed (possible below lg only); lg then shows the first one
+  const [activeId, setActiveId] = useState(projects[0].id);
+  const [isDesktop, setIsDesktop] = useState(
+    () => window.matchMedia("(min-width: 1024px)").matches
+  );
+  const hoverTimer = useRef();
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(query.matches);
+    query.addEventListener("change", update);
+    return () => {
+      query.removeEventListener("change", update);
+      clearTimeout(hoverTimer.current);
+    };
+  }, []);
+
+  const shownId = isDesktop ? (activeId ?? projects[0].id) : activeId;
+
+  const select = (id) => {
+    clearTimeout(hoverTimer.current);
+    setActiveId(!isDesktop && id === activeId ? null : id);
+  };
+
+  const hover = (event, id) => {
+    if (!isDesktop || event.pointerType !== "mouse") return;
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setActiveId(id), HOVER_DELAY);
+  };
 
   return (
     <section id="projects" className="py-24 md:py-36">
@@ -144,23 +192,71 @@ export const ProjectsSection = () => {
           description="Things I have built."
         />
 
-        <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-          {projects.map((project, index) => {
-            // Featured first tile, and a trailing odd tile, span both columns
-            const wide = index === 0 || (rest % 2 === 1 && index === projects.length - 1);
-            return (
-              <Reveal
-                key={project.id}
-                delay={index === 0 ? 0 : 0.08}
-                className={cn("h-full", wide && "md:col-span-2")}
-              >
-                <ProjectCard project={project} wide={wide} />
-              </Reveal>
-            );
-          })}
-        </div>
+        <Reveal>
+          <ul
+            style={
+              isDesktop
+                ? { gridTemplateRows: `repeat(${projects.length}, auto) 1fr` }
+                : undefined
+            }
+            className="border-t border-border lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-x-16 lg:border-t-0"
+          >
+            {projects.map((project) => {
+              const active = project.id === shownId;
+              return (
+                <li key={project.id} className="border-b border-border lg:contents">
+                  <h3 className="lg:col-start-1 lg:border-b lg:border-border">
+                    <button
+                      type="button"
+                      aria-expanded={active}
+                      aria-controls={`project-${project.id}`}
+                      onClick={() => select(project.id)}
+                      onPointerEnter={(event) => hover(event, project.id)}
+                      onPointerLeave={() => clearTimeout(hoverTimer.current)}
+                      className={cn(
+                        "focus-ring flex w-full cursor-pointer items-baseline justify-between gap-4 rounded-lg py-5 text-left transition-colors duration-200 lg:py-6",
+                        active
+                          ? "text-foreground"
+                          : "text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      <span
+                        className="text-2xl font-semibold tracking-tight md:text-3xl"
+                        translate="no"
+                      >
+                        {project.title}
+                      </span>
+                      <span className="shrink-0 text-sm text-muted-foreground">
+                        {project.type}
+                      </span>
+                    </button>
+                  </h3>
 
-        <Reveal className="mt-10 flex justify-center">
+                  <div
+                    id={`project-${project.id}`}
+                    style={isDesktop ? { gridRow: `1 / span ${projects.length + 1}` } : undefined}
+                    inert={active ? undefined : ""}
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+                      "lg:col-start-2 lg:grid-rows-[1fr] lg:self-start",
+                      active
+                        ? "visible grid-rows-[1fr] opacity-100"
+                        : "invisible grid-rows-[0fr] opacity-0"
+                    )}
+                  >
+                    <div className="min-h-0 overflow-hidden lg:overflow-visible">
+                      <div className="pt-1 pb-8 lg:p-0">
+                        <ProjectDetails project={project} />
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
+
+        <Reveal className="mt-14 flex justify-center md:mt-20">
           <a
             href={GITHUB_PROFILE}
             target="_blank"

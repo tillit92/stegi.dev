@@ -47,10 +47,19 @@ No gradients on text, no glows, no pure `#000` / `#fff`.
 
 - Container `max-w-6xl`, gutter `px-5 md:px-8`
 - Sections `py-24 md:py-36`, separated by space only (no divider lines)
-- Layout families: split hero, marquee, vertical timeline (experience + education), bento, split contact
+- Layout families: split hero, marquee, vertical timeline (experience + education), project index with preview, split contact
+
+## Projects
+
+- Index list left (name + one type label: Mobile app, Client website or School project), preview right. Active name `foreground`, others `muted-foreground`. Hover (110ms intent delay), click or keyboard switches; below `lg` it is an accordion under the name
+- Every preview uses the same stage: 4:3, `bg-muted`, 24px radius, neutral border
+  - Websites: plain window (88 % width, three neutral dots) with one 16:10 screenshot taken at 1440x900
+  - Apps: one or two (overlapping) phone mockups left, app logo right with the app's own lettering, never the site heading style; no lettering when the logo already contains the name
+- Colour comes only from the screenshots and app logos. Below the stage always: one or two sentences, up to four tags, links
+- Switching: 300ms cross-fade, instant under reduced motion
 
 ## Texture
 
 - Fixed film grain overlay (`body::after`), 3.5% light / 6% dark
 - Hero portrait: cut-out (MODNet, offline) with only a light grade baked in (saturation 0.88, highlights −8 %, overall 0.97): natural colour, just a touch calmer than the source
-- Project cards: cursor-following spotlight in the accent colour (inside the card only). Card and outline-button borders stay neutral on hover (`foreground/20`, buttons `/30`), never blue
+- Outline-button borders stay neutral on hover (`foreground/30`), never blue

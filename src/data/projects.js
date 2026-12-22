@@ -1,50 +1,89 @@
-// The first project is shown as the large featured tile.
-// Use "" for demoUrl / githubUrl when there is no link; the button is hidden then.
+// Order here is the order in the list; the first project is open by default.
+// type: "Mobile app", "Client website" or "School project" (exactly one per project).
+// Media, so every preview looks the same:
+//   websites: screen = one 16:10 screenshot (captured at 1440x900)
+//   apps:     phones = one or two phone mockups (transparent, 560x1108) + logo,
+//             plus the lettering of the app itself: wordmark (text) or wordmarkImage.
+//             Leave both out when the logo already contains the name.
+//             logoIsIcon: true for square app icons (adds rounded corners)
+// Leave out demoUrl / githubUrl when there is no link; the button is hidden then.
 // repoPrivate: true shows a "Private repository" note instead of a GitHub button.
 export const projects = [
   {
-    id: 1,
-    title: "MemeWars",
-    category: "Web Game",
+    id: "crumbly",
+    title: "Crumbly",
+    type: "Mobile app",
     description:
-      "An AI-powered SaaS platform placeholder showcasing automation and intelligent workflows.",
-    image: "/projects/project-memewars.png",
-    imageSize: { width: 3199, height: 1546 },
+      "Scan a barcode, see how good the food really is, and log it in your calorie diary. Works offline and syncs later.",
+    phones: ["/projects/crumbly-heute.webp", "/projects/crumbly-produkt.webp"],
+    logo: "/projects/crumbly-logo.webp",
+    wordmark: "crumbly",
+    tags: ["Ionic", "Angular", "Capacitor", "Supabase"],
+    repoPrivate: true,
+  },
+  {
+    id: "sib-dispo",
+    title: "SIB Dispo",
+    type: "Mobile app",
+    description:
+      "Driver app for the Swiss Indoors Basel transport team: accept trips, confirm shuttle departures and get a push for new jobs.",
+    phones: ["/projects/sib-heute.webp", "/projects/sib-auftrag.webp"],
+    logo: "/projects/sib-logo.webp",
+    logoIsIcon: true,
+    tags: ["Expo", "React Native", "TypeScript", "Supabase"],
+    repoPrivate: true,
+  },
+  {
+    id: "kosteg",
+    title: "Kosteg",
+    type: "Client website",
+    description:
+      "Website for Kosteg Finance Consulting, an independent advisor for finance and real estate.",
+    screen: "/projects/kosteg.webp",
+    tags: ["Astro", "Tailwind CSS", "Netlify"],
+    demoUrl: "https://kosteg.ch",
+    demoLabel: "Visit website",
+  },
+  {
+    id: "memewars",
+    title: "MemeWars",
+    type: "School project",
+    description:
+      "Multiplayer meme game with live lobbies. I built it together with several classmates. The demo server may need a minute to wake up.",
+    screen: "/projects/memewars.webp",
     tags: ["React", "Node.js", "Socket.io"],
     demoUrl: "https://memewars-frontend.netlify.app/",
     githubUrl: "https://github.com/BBZ-BL-IT/m426-project-frontend-memewars",
-    status: "Development",
-    highlights: ["Socket.io integration", "Lobby system", "JavaScript game logic"],
   },
   {
-    id: 2,
+    id: "portalhub",
+    title: "PortalHub",
+    type: "School project",
+    description:
+      "Rick and Morty themed booking app. A portal never gets overbooked, even when several people want the last seat at once.",
+    screen: "/projects/portalhub.webp",
+    tags: ["Ruby on Rails", "Hotwire", "SQLite"],
+    githubUrl: "https://github.com/tillit92/m223-portalhub",
+  },
+  {
+    id: "centic",
+    title: "Centic",
+    type: "School project",
+    description:
+      "Finance tracker for transactions, categories and monthly budgets, with a dashboard and role-based login.",
+    screen: "/projects/centic.webp",
+    tags: ["Angular", "Spring Boot", "PostgreSQL", "Keycloak"],
+    githubUrl: "https://github.com/tillit92/m294-centic",
+  },
+  {
+    id: "chatify",
     title: "Chatify",
-    category: "Web Development",
+    type: "School project",
     description:
-      "A real-time chat application with automatic DeepL translation and a clean UI.",
-    image: "/projects/project-2.png",
-    imageSize: { width: 1312, height: 668 },
+      "Real-time chat that translates every message automatically with DeepL, so both sides write in their own language.",
+    phones: ["/projects/chatify-chat.webp"],
+    logo: "/projects/chatify-logo.webp",
+    wordmarkImage: "/projects/chatify-wordmark.webp",
     tags: ["React", "Spring Boot", "MySQL", "DeepL API"],
-    demoUrl: "",
-    githubUrl: "",
-    status: "Live",
-    highlights: ["Responsive design", "Authentication system", "API integration"],
   },
-  {
-    id: 3,
-    title: "Selecto",
-    category: "Web Development",
-    description:
-      "A finance tracking application with Keycloak security and PostgreSQL database integration.",
-    image: "/projects/project-centic.png",
-    imageSize: { width: 3387, height: 1276 },
-    tags: ["Angular", "Keycloak", "PostgreSQL"],
-    demoUrl: "",
-    githubUrl: "",
-    repoPrivate: true,
-    status: "Development",
-    highlights: ["Authentication system", "Dashboard system", "PostgreSQL integration"],
-  },
-  // Placeholder entries ("Project Beta", "Project Gamma") were removed from the
-  // page. Add real projects here; the grid adapts to the count.
 ];
