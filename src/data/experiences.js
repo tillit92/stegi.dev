@@ -4,7 +4,7 @@ export const experiences = [
     role: "Full Stack Developer (Apprentice)",
     company: "Coop Genossenschaft",
     date: "Aug 2026 - Aug 2027",
-    desc: "I will spend a year as a Full Stack Developer on the J2EE Ergo Team, working on Coop's large and complex Time Management System.",
+    desc: "I'm spending a year as a Full Stack Developer on the J2EE Jazz Team in cooperation with Ergon, working on Coop's large and complex Time Management System.",
     skills: ["Angular", "Typescript", "Java", "Kotlin"],
   },
   {
