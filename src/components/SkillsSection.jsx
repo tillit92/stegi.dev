@@ -103,7 +103,7 @@ export const SkillsSection = () => {
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading
           title="Skills"
-          description="The tools I work with every day."
+          description="What I've worked with so far."
         />
       </div>
 

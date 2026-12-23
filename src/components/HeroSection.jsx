@@ -47,9 +47,10 @@ export const HeroSection = () => {
             variants={item}
             className="max-w-[52ch] text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            I turn ideas into digital experiences by combining frontend
-            development with powerful backend technologies. I specialize in
-            React, TypeScript and Spring Boot.
+            I&apos;m a passionate developer at Coop, one of Switzerland&apos;s
+            biggest companies, and I turn ideas into web and mobile
+            apps. I mostly work with Angular, TypeScript and Java, and I&apos;m
+            always up for learning something new.
           </motion.p>
 
           <motion.div variants={item} className="flex flex-wrap justify-center gap-3 pt-2 lg:justify-start">
