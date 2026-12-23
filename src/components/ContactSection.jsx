@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowRight, Github, Linkedin } from "lucide-react";
 import { Reveal } from "./Reveal";
 
@@ -7,6 +8,32 @@ const inputClass =
 const labelClass = "text-sm font-medium";
 
 export const ContactSection = () => {
+  const [status, setStatus] = useState("idle"); // idle | sending | error
+  const sending = status === "sending";
+
+  // Sent with fetch, because Netlify answers a normal submit with its own
+  // success page. Without JavaScript the form still posts the usual way.
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    setStatus("sending");
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    } catch {
+      setStatus("error");
+      return;
+    }
+    form.reset();
+    setStatus("idle");
+    window.location.assign("/thanks/");
+  };
+
   return (
     <section id="contact" className="py-24 md:py-36">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:px-8">
@@ -50,6 +77,7 @@ export const ContactSection = () => {
             name="contact"
             method="POST"
             action="/thanks/"
+            onSubmit={handleSubmit}
             className="flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 md:p-8"
           >
             <input type="hidden" name="form-name" value="contact" />
@@ -101,11 +129,17 @@ export const ContactSection = () => {
               />
             </div>
 
+            <p role="alert" className="text-sm empty:hidden">
+              {status === "error" &&
+                "Your message could not be sent. Please try again, or write to me on LinkedIn."}
+            </p>
+
             <button
               type="submit"
-              className="focus-ring group inline-flex h-11 items-center justify-center gap-2 self-start rounded-full bg-foreground px-6 text-sm font-medium text-background transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97]"
+              aria-disabled={sending}
+              className="focus-ring group inline-flex h-11 items-center justify-center gap-2 self-start rounded-full bg-foreground px-6 text-sm font-medium text-background transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97] aria-disabled:opacity-60"
             >
-              Send Message
+              {sending ? "Sending…" : "Send Message"}
               <ArrowRight
                 className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
