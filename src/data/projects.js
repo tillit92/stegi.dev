@@ -22,18 +22,6 @@ export const projects = [
     repoPrivate: true,
   },
   {
-    id: "sib-dispo",
-    title: "SIB Dispo",
-    type: "Mobile app",
-    description:
-      "Driver app for the Swiss Indoors Basel transport team: accept trips, confirm shuttle departures and get a push for new jobs.",
-    phones: ["/projects/sib-heute.webp", "/projects/sib-auftrag.webp"],
-    logo: "/projects/sib-logo.webp",
-    logoIsIcon: true,
-    tags: ["Expo", "React Native", "TypeScript", "Supabase"],
-    repoPrivate: true,
-  },
-  {
     id: "kosteg",
     title: "Kosteg",
     type: "Client website",
