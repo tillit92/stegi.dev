@@ -49,6 +49,7 @@ export const ContactSection = () => {
           <form
             name="contact"
             method="POST"
+            action="/thanks/"
             className="flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 md:p-8"
           >
             <input type="hidden" name="form-name" value="contact" />
