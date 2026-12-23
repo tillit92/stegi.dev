@@ -22,6 +22,18 @@ export const projects = [
     repoPrivate: true,
   },
   {
+    id: "einkauf",
+    title: "Einkauf",
+    type: "Mobile app",
+    description:
+      "Shared shopping list my family uses. Changes show up live for everyone, product photos come from Open Food Facts, and loyalty cards like Supercard or Cumulus show their barcode at the checkout.",
+    phones: ["/projects/einkauf-barcode.webp", "/projects/einkauf-liste.webp"],
+    logo: "/projects/einkauf-logo.webp",
+    logoIsIcon: true,
+    wordmark: "Einkauf",
+    tags: ["Expo", "React Native", "TypeScript", "Supabase"],
+  },
+  {
     id: "memewars",
     title: "MemeWars",
     type: "School project",
@@ -40,6 +52,7 @@ export const projects = [
       "Rick and Morty themed booking app. A portal never gets overbooked, even when several people want the last seat at once.",
     screen: "/projects/portalhub.webp",
     tags: ["Ruby on Rails", "Hotwire", "SQLite"],
+    demoUrl: "https://portalhub-demo.onrender.com/",
     githubUrl: "https://github.com/tillit92/m223-portalhub",
   },
   {
