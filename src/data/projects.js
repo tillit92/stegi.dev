@@ -22,17 +22,6 @@ export const projects = [
     repoPrivate: true,
   },
   {
-    id: "kosteg",
-    title: "Kosteg",
-    type: "Client website",
-    description:
-      "Website for Kosteg Finance Consulting, an independent advisor for finance and real estate.",
-    screen: "/projects/kosteg.webp",
-    tags: ["Astro", "Tailwind CSS", "Netlify"],
-    demoUrl: "https://kosteg.ch",
-    demoLabel: "Visit website",
-  },
-  {
     id: "memewars",
     title: "MemeWars",
     type: "School project",
