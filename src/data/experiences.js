@@ -4,7 +4,7 @@ export const experiences = [
     role: "Full Stack Developer (Apprentice)",
     company: "Coop Genossenschaft",
     date: "Aug 2026 - Aug 2027",
-    desc: "I'm spending a year as a Full Stack Developer on the J2EE Jazz Team in cooperation with Ergon, working on Coop's large and complex Time Management System.",
+    desc: "I'm currently part of the J2EE Jazz Team for a year, where we work together with Ergon on Coop's Time Management System, a large application with a lot of complexity behind it.",
     skills: ["Angular", "Typescript", "Java", "Kotlin"],
   },
   {
@@ -12,7 +12,7 @@ export const experiences = [
     role: "Regional Championships Web Development",
     company: "BBZBL | ICT Berufsbildung",
     date: "Mar 2026",
-    desc: "I took part in the regional championships, where I showcased my web development skills. Competing against the best ICT apprentices from all over the region. I showcased my web development skills and gained valuable experience.",
+    desc: "I competed in the regional championships in web development, up against strong ICT apprentices from across the region. It was a great chance to test my skills and learn a lot in a short time.",
     skills: ["Web Development", "Problem Solving", "Time Management"],
   },
   {
@@ -20,7 +20,7 @@ export const experiences = [
     role: "DevOps Engineer (Apprentice)",
     company: "Coop Genossenschaft",
     date: "Feb 2026 - Jul 2026",
-    desc: "After previously working in the eCommerce Solutions team, I decided to return to the DevOps team, where I learned about CI/CD pipelines and gained experience in deploying applications.",
+    desc: "After my time in the eCommerce Solutions team, I moved on to DevOps. There I learned how CI/CD pipelines work and got hands-on practice deploying applications.",
     skills: ["GitLab CI/CD", "Docker", "Kubernetes"],
   },
   {
@@ -28,7 +28,7 @@ export const experiences = [
     role: "eCom Developer (Apprentice)",
     company: "Coop Genossenschaft",
     date: "Aug 2025 - Feb 2026",
-    desc: "As a member of the eCom Team at Coop, I got my own contributions to backend applications like coop.ch Online Shop and expanding my expertise in Java and Hybris!",
+    desc: "In Coop's eCom team I contributed to backend applications like the coop.ch online shop and built up my knowledge of Java and Hybris.",
     skills: ["SAP Hybris", "Java"],
   },
   {
@@ -36,7 +36,7 @@ export const experiences = [
     role: "Systems Engineer (Apprentice)",
     company: "Coop Genossenschaft",
     date: "Jan 2025 - Mar 2025",
-    desc: "During the initial phase of my Bootcamp, I worked at the Service Center, handling IT issues on the hotline and installing hardware at Coop's headquarters.",
+    desc: "Early in my Bootcamp I joined the Service Center, where I helped people with their IT problems over the phone and set up hardware at Coop's head office.",
     skills: ["Technical Support", "Customer Service", "Hardware Installation"],
   },
   {
@@ -44,7 +44,7 @@ export const experiences = [
     role: "Bootcamp (Apprentice)",
     company: "Coop Genossenschaft",
     date: "Aug 2024 - Aug 2025",
-    desc: "Starting off with a one year Bootcamp, I spent a year learning and gaining new experiences of the IT Basics and made own Projects like Chatify",
+    desc: "My apprenticeship started with a one-year Bootcamp, where I learned the IT basics, gained a lot of new experience and built my own projects like Chatify.",
     skills: ["Java", "Spring Framework", "Typescript", "HTML & CSS", "Node JS"],
   },
 ];

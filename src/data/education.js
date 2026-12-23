@@ -4,20 +4,20 @@ export const education = [
     school: "Berufsmatura",
     location: "BBZBL Muttenz, Switzerland",
     date: "Aug 2024 - Jul 2028",
-    desc: "I am also pursuing the vocational baccalaureate with a focus on technology. This additional qualification will provide me with the opportunity to attend a university of applied sciences and further expand my technical expertise.",
+    desc: "Alongside my apprenticeship, I'm doing the vocational baccalaureate with a technical focus. That way I can go straight on to a university of applied sciences afterwards if I want to.",
   },
   {
     img: "/education/basel-land.png",
     school: "Berufsschule",
     location: "BBZBL Pratteln, Switzerland",
     date: "Aug 2024 - Jul 2028",
-    desc: "Currently I'm completing an apprenticeship as an IT specialist in application development (EFZ), where I am gaining hands-on experience in software development and deepening my technical skills.",
+    desc: "I'm doing my apprenticeship as an IT specialist in application development (EFZ). At school I learn the theory behind software development and put it into practice in my own projects.",
   },
   {
     img: "/education/basel-stadt.png",
     school: "Secondary School",
     location: "Drei Linden Basel, Switzerland",
     date: "Aug 2021 - Jul 2024",
-    desc: "I graduated from Drei Linden Secondary School at the highest level (Niveau P), building a strong foundation in mathematics, science, and technology.",
+    desc: "I finished secondary school here in Niveau P, the highest level. What I learned in maths, science and technology gave me a good start into my IT apprenticeship.",
   },
 ];
