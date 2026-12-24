@@ -47,7 +47,7 @@ export const HeroSection = () => {
             variants={item}
             className="max-w-[52ch] text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            I&apos;m a passionate developer at Coop, one of Switzerland&apos;s
+            I&apos;m a passionate IT apprentice at Coop, one of Switzerland&apos;s
             biggest companies, and I turn ideas into web and mobile
             apps. I mostly work with Angular, TypeScript and Java, and I&apos;m
             always up for learning something new.
